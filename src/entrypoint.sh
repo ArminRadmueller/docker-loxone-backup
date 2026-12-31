@@ -37,8 +37,10 @@ setup() {
 }
 
 # Compose FTP params
+# Do not add --skip-noaccess: the Miniserver lists its directories without the
+# execute bit (drw-rw-rw-), so lftp would silently skip all of them.
 ftp_params() {
-    FTP_PARAMS="-a -n -e -P=5 --use-pget-n=1 --skip-noaccess --use-cache --log=ftp.log"
+    FTP_PARAMS="-a -n -e -P=5 --use-pget-n=1 --use-cache --log=ftp.log"
 
     if [ "${VERBOSE}" = "true" ]; then
         FTP_PARAMS="${FTP_PARAMS} -vvv"
@@ -55,8 +57,25 @@ ftp_params() {
 # Backup and compress files
 backup() {
     log "Backup files from Loxone (${LOXONE_IP}) ..."
-    lftp "${LOXONE_IP}" -u "${LOXONE_USERNAME},${LOXONE_PASSWORD}" -e "set ssl:verify-certificate false; mirror ${FTP_PARAMS} . current; quit"
-    tar -czf "archives/loxone_backup_${LOXONE_IP}_$(date +%Y-%m-%d_%H-%M-%S).tar.gz" "current/"
+    if ! lftp "${LOXONE_IP}" -u "${LOXONE_USERNAME},${LOXONE_PASSWORD}" -e "set cmd:fail-exit true; set ssl:verify-certificate false; mirror ${FTP_PARAMS} . current; quit"; then
+        log "ERROR: Transfer from Loxone (${LOXONE_IP}) failed, no archive created!"
+        return 1
+    fi
+
+    FILE_COUNT=$(find current -type f | wc -l)
+    if [ "${FILE_COUNT}" -eq 0 ]; then
+        log "ERROR: No files received from Loxone (${LOXONE_IP}), no archive created!"
+        return 1
+    fi
+
+    ARCHIVE="archives/loxone_backup_${LOXONE_IP}_$(date +%Y-%m-%d_%H-%M-%S).tar.gz"
+    if ! tar -czf "${ARCHIVE}" "current/"; then
+        rm -f "${ARCHIVE}"
+        log "ERROR: Creating the archive failed!"
+        return 1
+    fi
+
+    log "Archived ${FILE_COUNT} file(s) to ${ARCHIVE}"
 }
 
 # Cleanup old archives
@@ -73,10 +92,15 @@ cleanup() {
 run() {
     cd "/data" || exit
 
-    backup
+    # Keep the existing archives and report unhealthy if the backup failed
+    if ! backup; then
+        touch /tmp/.failed
+        return
+    fi
 
     cleanup
 
+    rm -f /tmp/.failed
     touch /tmp/.health
 }
 
@@ -99,7 +123,7 @@ if [ "${1}" = "run" ]; then
     exit 0
 fi
 
-log "xjokay/loxone-backup ${VERSION}"
+log "arminradmueller/loxone-backup ${VERSION}"
 
 config
 
