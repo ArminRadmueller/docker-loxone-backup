@@ -1,4 +1,6 @@
-Fork of the archived [jokay/docker-loxone-backup](https://github.com/jokay/docker-loxone-backup) with a fix for empty backups.
+Fork of the archived
+[jokay/docker-loxone-backup](https://github.com/jokay/docker-loxone-backup)
+with a fix for empty backups.
 
 The archives contain the same directories as the backups of Loxone Config. The Miniserver does not provide
 `sys/tokens.xml` via FTP, so this file is missing. `prog` is mandatory and cannot be excluded.
@@ -10,10 +12,10 @@ backups based on [Alpine Linux](https://www.alpinelinux.org).
 
 ## Information
 
-| Service                                                     | Stats                                                                                                                                                                                                                                                                                                               |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [GitHub](https://github.com/ArminRadmueller/docker-loxone-backup)     | ![Last commit](https://img.shields.io/github/last-commit/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) ![Issues](https://img.shields.io/github/issues-raw/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) ![PR](https://img.shields.io/github/issues-pr-raw/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) |
-| [Docker Hub](https://hub.docker.com/r/arminradmueller/loxone-backup) | ![Pulls](https://img.shields.io/docker/pulls/arminradmueller/loxone-backup.svg?style=flat-square) ![Stars](https://img.shields.io/docker/stars/arminradmueller/loxone-backup.svg?style=flat-square)                                                                                                                                   |
+| Service                                                              | Stats                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [GitHub](https://github.com/ArminRadmueller/docker-loxone-backup)    | ![Last commit](https://img.shields.io/github/last-commit/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) ![Issues](https://img.shields.io/github/issues-raw/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) ![PR](https://img.shields.io/github/issues-pr-raw/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) |
+| [Docker Hub](https://hub.docker.com/r/arminradmueller/loxone-backup) | ![Pulls](https://img.shields.io/docker/pulls/arminradmueller/loxone-backup.svg?style=flat-square) ![Stars](https://img.shields.io/docker/stars/arminradmueller/loxone-backup.svg?style=flat-square)                                                                                                                                               |
 
 ## Usage
 
@@ -23,8 +25,8 @@ docker pull docker.io/arminradmueller/loxone-backup:latest
 
 ### Supported tags
 
-| Tag       | Description                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------- |
+| Tag       | Description                                                                                                          |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
 | latest    | [Latest](https://github.com/ArminRadmueller/docker-loxone-backup/releases/latest) release                            |
 | {release} | Specific release version, see available [releases](https://github.com/ArminRadmueller/docker-loxone-backup/releases) |
 
