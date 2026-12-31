@@ -1,4 +1,4 @@
-[Archived] This repository has been archived.
+Fork of the archived [jokay/docker-loxone-backup](https://github.com/jokay/docker-loxone-backup) with a fix for empty backups.
 
 # Docker Loxone backup
 
@@ -9,21 +9,21 @@ backups based on [Alpine Linux](https://www.alpinelinux.org).
 
 | Service                                                     | Stats                                                                                                                                                                                                                                                                                                               |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [GitHub](https://github.com/jokay/docker-loxone-backup)     | ![Last commit](https://img.shields.io/github/last-commit/jokay/docker-loxone-backup.svg?style=flat-square) ![Issues](https://img.shields.io/github/issues-raw/jokay/docker-loxone-backup.svg?style=flat-square) ![PR](https://img.shields.io/github/issues-pr-raw/jokay/docker-loxone-backup.svg?style=flat-square) |
-| [Docker Hub](https://hub.docker.com/r/xjokay/loxone-backup) | ![Pulls](https://img.shields.io/docker/pulls/xjokay/loxone-backup.svg?style=flat-square) ![Stars](https://img.shields.io/docker/stars/xjokay/loxone-backup.svg?style=flat-square)                                                                                                                                   |
+| [GitHub](https://github.com/ArminRadmueller/docker-loxone-backup)     | ![Last commit](https://img.shields.io/github/last-commit/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) ![Issues](https://img.shields.io/github/issues-raw/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) ![PR](https://img.shields.io/github/issues-pr-raw/ArminRadmueller/docker-loxone-backup.svg?style=flat-square) |
+| [Docker Hub](https://hub.docker.com/r/arminradmueller/loxone-backup) | ![Pulls](https://img.shields.io/docker/pulls/arminradmueller/loxone-backup.svg?style=flat-square) ![Stars](https://img.shields.io/docker/stars/arminradmueller/loxone-backup.svg?style=flat-square)                                                                                                                                   |
 
 ## Usage
 
 ```sh
-docker pull docker.io/xjokay/loxone-backup:latest
+docker pull docker.io/arminradmueller/loxone-backup:latest
 ```
 
 ### Supported tags
 
 | Tag       | Description                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
-| latest    | [Latest](https://github.com/jokay/docker-loxone-backup/releases/latest) release                            |
-| {release} | Specific release version, see available [releases](https://github.com/jokay/docker-loxone-backup/releases) |
+| latest    | [Latest](https://github.com/ArminRadmueller/docker-loxone-backup/releases/latest) release                            |
+| {release} | Specific release version, see available [releases](https://github.com/ArminRadmueller/docker-loxone-backup/releases) |
 
 ### Exposed Ports
 
@@ -58,7 +58,7 @@ has only the permission **FTP**.
 ```yml
 services:
   app:
-    image: docker.io/xjokay/loxone-backup:latest
+    image: docker.io/arminradmueller/loxone-backup:latest
     volumes:
       - ./data:/data
     environment:
@@ -79,5 +79,5 @@ docker run -d \
   -e LOXONE_IP=192.168.1.10 \
   -e LOXONE_USERNAME={loxone-username} \
   -e LOXONE_PASSWORD={loxone-password} \
-  docker.io/xjokay/loxone-backup:latest
+  docker.io/arminradmueller/loxone-backup:latest
 ```
