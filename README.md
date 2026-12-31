@@ -1,5 +1,8 @@
 Fork of the archived [jokay/docker-loxone-backup](https://github.com/jokay/docker-loxone-backup) with a fix for empty backups.
 
+The archives contain the same directories as the backups of Loxone Config. The Miniserver does not provide
+`sys/tokens.xml` via FTP, so this file is missing. `prog` is mandatory and cannot be excluded.
+
 # Docker Loxone backup
 
 Multi-platform Docker image for automated [Loxone](https://www.loxone.com/)
