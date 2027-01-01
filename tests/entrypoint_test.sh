@@ -56,4 +56,19 @@ run_case retry 1 healthy present
 run_case empty 0 failed missing
 run_case failure 0 failed missing
 
+# All expired archives must be removed, not only the first one
+rm -rf /data/current /data/archives
+mkdir -p /data/current /data/archives
+for DAY in 01 02 03; do
+    touch -d "2020-01-${DAY} 00:00:00" "/data/archives/loxone_backup_192.0.2.1_2020-01-${DAY}_00-00-00.tar.gz"
+done
+STUB_MODE=success KEEP_DAYS=14 sh "${ENTRYPOINT}" run >/dev/null 2>&1
+ARCHIVES=$(find /data/archives -name "*.tar.gz" | wc -l)
+if [ "${ARCHIVES}" -eq 1 ]; then
+    echo "ok: cleanup"
+else
+    echo "FAILED: cleanup (archives=${ARCHIVES})"
+    RESULT=1
+fi
+
 exit "${RESULT}"

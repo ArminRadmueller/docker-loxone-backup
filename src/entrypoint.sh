@@ -141,7 +141,7 @@ cleanup() {
         cd "/data/archives" || exit
 
         log "Cleanup backups older than ${KEEP_DAYS} day(s) ..."
-        find . -mtime "+${KEEP_DAYS}" -print0 | xargs --no-run-if-empty rm
+        find . -type f -name "loxone_backup_*.tar.gz" -mtime "+${KEEP_DAYS}" -exec rm -f {} +
     fi
 }
 
